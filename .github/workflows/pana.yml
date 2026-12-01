@@ -3,10 +3,11 @@ permissions:
   contents: read
 
 on:
-  pull_request_target:
+  pull_request:
     branches:
       - main
     paths:
+      - '.github/workflows/pana.yml'
       - '**/lib/**'
       - '**/android/**'
       - '**/ios/**'
@@ -28,8 +29,15 @@ jobs:
       fail-fast: false
 
     steps:
-      - uses: actions/checkout@v2.3.3
-      - uses: axel-op/dart-package-analyzer@v3
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
         with:
-          relativePath: ${{ matrix.package }}
-          githubToken: ${{ secrets.GITHUB_TOKEN }}
+          channel: 'stable'
+      # pana needs the webp tools to validate the pubspec screenshots.
+      - run: sudo apt-get update && sudo apt-get install -y webp
+      - run: dart pub global activate pana 0.23.19
+      # Fails when more than 40 of the 160 points are lost: a package that no
+      # longer resolves loses far more, while a new major version of a
+      # dependency (-10) does not block a release.
+      - run: dart pub global run pana --no-warning --exit-code-threshold 40 .
+        working-directory: ${{ matrix.package }}
