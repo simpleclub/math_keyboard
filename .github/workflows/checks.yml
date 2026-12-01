@@ -10,7 +10,9 @@ on:
     branches:
       - main
     paths:
-      - '.github/workflows/checks.yml'
+      # The analysis and testing jobs are required checks, so every PR that
+      # changes a workflow has to run them or it can never be merged.
+      - '.github/workflows/**'
       - '**/lib/**'
       - '**/android/**'
       - '**/ios/**'
