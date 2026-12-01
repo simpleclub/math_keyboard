@@ -34,8 +34,8 @@ jobs:
         with:
           channel: 'stable'
       # pana needs the webp tools to validate the pubspec screenshots.
-      - run: sudo apt-get install -y webp
-      - run: dart pub global activate pana
+      - run: sudo apt-get update && sudo apt-get install -y webp
+      - run: dart pub global activate pana 0.23.19
       # Fails when more than 40 of the 160 points are lost: a package that no
       # longer resolves loses far more, while a new major version of a
       # dependency (-10) does not block a release.
