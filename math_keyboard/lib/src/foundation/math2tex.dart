@@ -132,7 +132,11 @@ List<TeX> _convertToTeX(Expression mathExpression, TeXNode parent) {
       ];
     }
     if (mathExpression is Root) {
-      if (mathExpression.n == 2) {
+      final degree = switch (mathExpression.n) {
+        BoundVariable(value: final Expression value) => value,
+        final degree => degree,
+      };
+      if (degree case Number(value: 2)) {
         return [
           TeXFunction(
             r'\sqrt',
@@ -148,7 +152,7 @@ List<TeX> _convertToTeX(Expression mathExpression, TeXNode parent) {
           parent,
           const [TeXArg.brackets, TeXArg.braces],
           [
-            convertMathExpressionToTeXNode(Number(mathExpression.n)),
+            convertMathExpressionToTeXNode(degree),
             convertMathExpressionToTeXNode(mathExpression.arg),
           ],
         ),

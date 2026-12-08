@@ -1,3 +1,12 @@
+## 0.6.0
+
+* **Breaking:** Require `math_expressions` ^3.1.0 and `petitparser` ^7.0.0.
+  `TeXParser.parse` and `convertMathExpressionToTeXNode` use the
+  `math_expressions` 3 `Expression` types, so apps must upgrade
+  `math_expressions` as well. See its
+  [changelog](https://pub.dev/packages/math_expressions/changelog) for the
+  `RealEvaluator` that replaces the deprecated `Expression.evaluate`.
+
 ## 0.5.0
 
 * **Breaking:** Migrate from the deprecated in-framework Material library

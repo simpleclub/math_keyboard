@@ -1,6 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:math_expressions/math_expressions.dart';
+import 'package:math_expressions/math_expressions.dart' hide Stack;
 import 'package:math_keyboard/math_keyboard.dart';
 
 /// Page view for presenting the features that math_keyboard has to offer.
@@ -830,10 +830,9 @@ class _MathExpressionsPageState extends State<_MathExpressionsPage> {
   void _calculateResult() {
     try {
       setState(() {
-        _result = _expression.evaluate(
-          EvaluationType.REAL,
+        _result = RealEvaluator(
           ContextModel()..bindVariableName('x', Number(_value)),
-        );
+        ).evaluate(_expression).toDouble();
       });
     } catch (_) {}
   }
@@ -914,9 +913,9 @@ class _MathExpressionsPageState extends State<_MathExpressionsPage> {
                   keyboardType: MathKeyboardType.numberOnly,
                   onChanged: (value) {
                     try {
-                      _value = TeXParser(value)
-                          .parse()
-                          .evaluate(EvaluationType.REAL, ContextModel());
+                      _value = RealEvaluator()
+                          .evaluate(TeXParser(value).parse())
+                          .toDouble();
                       _calculateResult();
                     } catch (_) {}
                   },
@@ -981,9 +980,7 @@ class _FormFieldPage extends StatelessWidget {
                     }
 
                     try {
-                      TeXParser(value)
-                          .parse()
-                          .evaluate(EvaluationType.REAL, ContextModel());
+                      RealEvaluator().evaluate(TeXParser(value).parse());
                       return null;
                     } catch (_) {
                       return 'Invalid expression (:';
