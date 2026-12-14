@@ -18,7 +18,7 @@ dependencies:
   intl: ^0.20.2
   large_content_viewer: ^0.1.4
   material_ui: ^1.11.1
-  math_expressions: ^3.1.0
+  math_expressions: ^3.2.1
   petitparser: ^7.0.0
 
 dev_dependencies:

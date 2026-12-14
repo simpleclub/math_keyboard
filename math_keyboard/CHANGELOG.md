@@ -1,6 +1,6 @@
 ## 0.6.0
 
-* **Breaking:** Require `math_expressions` ^3.1.0 and `petitparser` ^7.0.0.
+* **Breaking:** Require `math_expressions` ^3.2.1 and `petitparser` ^7.0.0.
   `TeXParser.parse` and `convertMathExpressionToTeXNode` use the
   `math_expressions` 3 `Expression` types, so apps must upgrade
   `math_expressions` as well. See its
