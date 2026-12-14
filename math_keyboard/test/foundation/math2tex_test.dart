@@ -211,6 +211,18 @@ void main() {
         TeXParser(tex).parse().toString(),
       );
     });
+
+    test('nthRoot', () {
+      const tex = r'2 \times  \sqrt[3]{{x}}';
+      const exp = '2*nrt(3,x)';
+      expect(
+        TeXParser(
+          convertMathExpressionToTeXNode(ShuntingYardParser().parse(exp))
+              .buildTeXString(cursorColor: null),
+        ).parse().toString(),
+        TeXParser(tex).parse().toString(),
+      );
+    });
   });
 
   group('logarithm', () {
